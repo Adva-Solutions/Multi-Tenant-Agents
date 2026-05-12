@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+*.zip
+dist/
+build/
+
+# Node
+node_modules/
+
+# Temp
+*.tmp
+*.log
+
+# Local caches
+metadata_cache/
+fhs_episodes.json
+all_jsons.txt
+sample.json
+reports/
+
+# Audio processing artifacts
+*.wav
+*.mp3
+
+# Scratch / research / build outputs (not meant for the repo)
+.firecrawl/
+appPackage_build/
+fhs_downloads/
+fhs_screen*.jpeg
+fhs_screen*.png
+fhs_spotify_icon.*
+logo.jfif
+=
+
+# Local agent / IDE state
+.claude/settings.json
+.claude/settings.local.json

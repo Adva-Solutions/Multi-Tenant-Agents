@@ -1,0 +1,59 @@
+[project]
+name = "hartman-fhs-agent"
+version = "0.1.0"
+description = "Podcast copilot for 'For Heaven's Sake' — RAG over transcribed episodes via M365 Copilot"
+requires-python = ">=3.12"
+dependencies = [
+    # Shared Adva utilities
+    "adva-shared @ file://${PROJECT_ROOT}/../../../shared",
+    # Azure SDKs
+    "azure-search-documents>=11.5.0",
+    "azure-storage-blob>=12.20.0",
+    "azure-cosmos>=4.7.0",
+    "aiohttp>=3.10.0",
+    "azure-identity>=1.17.0",
+    # OpenAI (embeddings only)
+    "openai>=1.40.0",
+    # GCS (source video/metadata storage)
+    "google-cloud-storage>=2.18.0",
+    # Web framework
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "httpx>=0.27.0",
+    # Data & utilities
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "structlog>=24.4.0",
+    "tenacity>=9.0.0",
+    "tiktoken>=0.7.0",
+    "python-dotenv>=1.0.0",
+    # Voxtral transcription
+    "mistralai>=1.5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "mypy>=1.11.0",
+]
+mcp = [
+    "mcp[cli]>=1.9",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "ANN", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true

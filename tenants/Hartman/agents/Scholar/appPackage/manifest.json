@@ -1,0 +1,66 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.21/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.21",
+  "version": "1.0.8",
+  "id": "${{BOT_APP_ID}}",
+  "developer": {
+    "name": "Adva Solutions",
+    "websiteUrl": "https://advasolutions.com",
+    "privacyUrl": "https://advasolutions.com/privacy",
+    "termsOfUseUrl": "https://advasolutions.com/terms"
+  },
+  "name": {
+    "short": "Reshit Scholar",
+    "full": "Reshit Scholar Article Agent"
+  },
+  "description": {
+    "short": "Generate scholarly articles in the Reshit journal format",
+    "full": "Provide your source documents and references, and the Reshit Scholar Agent will generate a complete academic article with proper Hebrew scholarly register, inline footnotes, and an English abstract — conforming to the conventions of Reshit (ראשית), the Shalom Hartman Institute's peer-reviewed journal of Jewish studies."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0B4B7F",
+  "bots": [
+    {
+      "botId": "${{BOT_APP_ID}}",
+      "scopes": ["personal", "team", "groupChat"],
+      "supportsFiles": true,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal"],
+          "commands": [
+            {
+              "title": "draft",
+              "description": "Draft a Reshit-format scholarly article from my uploaded documents."
+            },
+            {
+              "title": "plan",
+              "description": "Create a section-by-section plan for a Reshit-format scholarly article from my uploaded documents."
+            },
+            {
+              "title": "summarize sources",
+              "description": "Summarize the main claims, evidence, and citations from my uploaded source documents."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "copilotAgents": {
+    "customEngineAgents": [
+      {
+        "type": "bot",
+        "id": "${{BOT_APP_ID}}"
+      }
+    ]
+  },
+  "webApplicationInfo": {
+    "id": "${{BOT_APP_ID}}",
+    "resource": "api://botid-${{BOT_APP_ID}}"
+  },
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": ["token.botframework.com"]
+}

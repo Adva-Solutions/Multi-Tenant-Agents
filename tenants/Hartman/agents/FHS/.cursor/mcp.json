@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fhs-logs": {
+      "command": "python",
+      "args": ["-m", "src.mcp_server"],
+      "env": {}
+    }
+  }
+}

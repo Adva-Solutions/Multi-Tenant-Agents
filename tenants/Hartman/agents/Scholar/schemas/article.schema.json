@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ReshitArticle",
+  "description": "Schema for a single article output in the Reshit journal format. The agent populates this from SharePoint documents + user prompt.",
+  "type": "object",
+  "required": ["title_block", "body", "footnotes", "abstract_en"],
+  "properties": {
+
+    "title_block": {
+      "type": "object",
+      "required": ["title_he", "title_en", "authors"],
+      "properties": {
+        "title_he": {
+          "type": "string",
+          "description": "Hebrew title. Often: quoted phrase from a primary source + colon + descriptive subtitle. Example: 'נקדש את שמך בעולם': גלגוליו של רעיון 'קידוש השם' מן המקרא לספרות חז\"ל"
+        },
+        "subtitle_he": {
+          "type": "string",
+          "description": "Separate subtitle line if title is split across two lines"
+        },
+        "title_en": {
+          "type": "string",
+          "description": "English title for the abstract section"
+        },
+        "subtitle_en": {
+          "type": "string"
+        },
+        "authors": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["name_he", "name_en"],
+            "properties": {
+              "name_he": { "type": "string" },
+              "name_en": { "type": "string" },
+              "affiliation_he": { "type": "string" },
+              "affiliation_en": { "type": "string" }
+            }
+          }
+        },
+        "language": {
+          "type": "string",
+          "enum": ["hebrew", "english"],
+          "default": "hebrew"
+        },
+        "article_type": {
+          "type": "string",
+          "enum": ["research_article", "thematic_article", "researchers_desk", "english_article"],
+          "default": "research_article"
+        }
+      }
+    },
+
+    "acknowledgment": {
+      "type": "string",
+      "description": "Provenance note: funding, earlier versions, conference presentations, thanks. Appears as first footnote marked with *."
+    },
+
+    "body": {
+      "type": "object",
+      "required": ["sectioning_system", "sections"],
+      "properties": {
+        "sectioning_system": {
+          "type": "string",
+          "enum": ["named", "lettered", "hybrid"],
+          "description": "named = descriptive headers; lettered = א,ב,ג; hybrid = מבוא + letters + סיכום"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["role", "header", "text"],
+            "properties": {
+              "role": {
+                "type": "string",
+                "enum": ["introduction", "body", "conclusion"]
+              },
+              "header": {
+                "type": "string",
+                "description": "'מבוא' / 'א' / 'סיכום' / descriptive Hebrew title"
+              },
+              "text": {
+                "type": "string",
+                "description": "Section body. Footnote markers as [^N]. Paragraphs separated by \\n\\n. Block quotes wrapped in [quote]...[/quote]."
+              },
+              "subsections": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "header": { "type": "string" },
+                    "text": { "type": "string" }
+                  },
+                  "required": ["header", "text"]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "footnotes": {
+      "type": "array",
+      "description": "All footnotes, sequential. number=0 is the * acknowledgment; 1+ are regular footnotes.",
+      "items": {
+        "type": "object",
+        "required": ["number", "text"],
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "text": {
+            "type": "string",
+            "description": "Footnote text. May mix Hebrew and English. Must follow Reshit citation format."
+          }
+        }
+      }
+    },
+
+    "abstract_en": {
+      "type": "object",
+      "required": ["text"],
+      "description": "English abstract (required for all articles, including Hebrew ones)",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "150-300 words. Must cover: (1) central question/thesis, (2) methodology, (3) main findings, (4) scholarly contribution."
+        }
+      }
+    },
+
+    "abstract_he": {
+      "type": "object",
+      "description": "Hebrew abstract — only required when language is 'english'",
+      "properties": {
+        "text": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+.cursor
+.claude
+.firecrawl
+fhs_downloads
+docs
+*.md
+.env
+.env.*
+appPackage
+tests
+scripts

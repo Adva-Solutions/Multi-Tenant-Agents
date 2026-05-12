@@ -1,0 +1,46 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Docker
+.dockerignore
+
+# Test / cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Uploaded test files
+*.pdf
+*.zip
+
+# Claude Code
+.claude/
+
+# Cursor
+.cursor/
+
+# Scratch / debugging artifacts
+.tmp_*
+.tmp-*
+tmp-*.json
+*.tmp.md

@@ -1,0 +1,74 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.25/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.25",
+    "version": "2.0.13",
+    "id": "${{BOT_APP_ID}}",
+    "supportsChannelFeatures": "tier1",
+    "developer": {
+        "name": "Adva Solutions",
+        "websiteUrl": "https://www.hartman.org.il",
+        "privacyUrl": "https://www.hartman.org.il/privacy",
+        "termsOfUseUrl": "https://www.hartman.org.il/terms"
+    },
+    "name": {
+        "short": "FHS Podcast",
+        "full": "For Heaven's Sake Podcast Assistant"
+    },
+    "description": {
+        "short": "AI-powered search across For Heaven's Sake podcast episodes",
+        "full": "The For Heaven's Sake Podcast Assistant enables conversational search across all episodes of the For Heaven's Sake podcast by the Shalom Hartman Institute. Ask questions about topics, episodes, or what the hosts discussed and get answers grounded in transcript excerpts with timestamped YouTube links to the exact moments. Hosted by Donniel Hartman and Yossi Klein Halevi."
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "accentColor": "#1A3A5C",
+    "bots": [
+        {
+            "botId": "${{BOT_APP_ID}}",
+            "scopes": ["personal", "team", "groupChat", "copilot"],
+            "supportsFiles": false,
+            "isNotificationOnly": false,
+            "commandLists": [
+                {
+                    "scopes": ["personal", "copilot"],
+                    "commands": [
+                        {
+                            "title": "Explore a topic",
+                            "description": "What have the hosts discussed about the Israeli-Palestinian conflict?"
+                        },
+                        {
+                            "title": "Find an episode",
+                            "description": "Which episodes talk about Jewish pluralism and denominational differences?"
+                        },
+                        {
+                            "title": "Hear a host's view",
+                            "description": "What is Yossi Klein Halevi's perspective on diaspora-Israel relations?"
+                        },
+                        {
+                            "title": "Compare perspectives",
+                            "description": "How do Donniel and Yossi differ on the role of religion in Israeli public life?"
+                        },
+                        {
+                            "title": "Recent discussions",
+                            "description": "What topics have been covered in the most recent episodes?"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "copilotAgents": {
+        "customEngineAgents": [
+            {
+                "type": "bot",
+                "id": "${{BOT_APP_ID}}",
+                "disclaimer": {
+                    "text": "Explore the For Heaven's Sake podcast with the FHS Podcast Assistant. Ask about podcast topics, specific episodes, or what Donniel Hartman and Yossi Klein Halevi said. I answer from transcript excerpts and include timestamped YouTube links to the exact moments."
+                }
+            }
+        ]
+    },
+    "permissions": ["identity", "messageTeamMembers"],
+    "validDomains": []
+}

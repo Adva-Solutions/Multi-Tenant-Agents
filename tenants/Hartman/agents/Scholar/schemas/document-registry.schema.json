@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DocumentRegistry",
+  "description": "Stage 0 output — metadata and summaries for all ingested documents",
+  "type": "object",
+  "required": ["documents", "total_token_count"],
+  "properties": {
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "filename", "role", "language", "token_count", "summary"],
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "description": "Unique identifier (e.g., 'doc_001')"
+          },
+          "filename": { "type": "string" },
+          "file_type": {
+            "type": "string",
+            "enum": ["docx", "pdf", "pptx", "txt"]
+          },
+          "role": {
+            "type": "string",
+            "enum": ["source", "reference"],
+            "description": "source = user's own research to synthesize FROM. reference = published work to cite."
+          },
+          "language": {
+            "type": "string",
+            "enum": ["hebrew", "english", "mixed"]
+          },
+          "page_count": { "type": "integer" },
+          "token_count": { "type": "integer" },
+          "summary": {
+            "type": "object",
+            "required": ["main_argument", "key_claims"],
+            "properties": {
+              "main_argument": {
+                "type": "string",
+                "description": "One-paragraph summary of the document's central thesis or content"
+              },
+              "key_claims": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "3-7 bullet points of the document's main claims or findings"
+              },
+              "sources_cited": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Key sources referenced in this document (for citation planning)"
+              },
+              "sections": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "Document's own section/heading structure"
+              },
+              "bibliographic_info": {
+                "type": "object",
+                "description": "For references only — info needed to cite this document",
+                "properties": {
+                  "author": { "type": "string" },
+                  "title": { "type": "string" },
+                  "journal_or_publisher": { "type": "string" },
+                  "year": { "type": "string" },
+                  "pages": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "total_token_count": {
+      "type": "integer",
+      "description": "Sum of all document token counts — used for fast path decision"
+    }
+  }
+}
